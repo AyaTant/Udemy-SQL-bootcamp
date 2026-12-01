@@ -16,3 +16,17 @@ SELECT
 	ProductID,
 	SUM(Sales) OVER(PARTITION BY ProductID) TotalSalesByProducts
 FROM Sales.Orders;
+
+-- find total sales across al, orders
+SELECT
+OrderID,
+OrderDate,
+SUM(Sales) OVER() TotalSales
+FROM Sales.Orders;
+
+-- find total sales across al, orders
+SELECT
+OrderID,
+OrderDate,
+SUM(Sales) OVER(Partition By ProductID) TotalSales
+FROM Sales.Orders;
