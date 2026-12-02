@@ -38,5 +38,15 @@ FROM Sales.Employees
 WHERE Gender = 'F'
 AND  Salary > ALL(SELECT Salary FROM Sales.Employees WHERE Gender = 'M');
 
+-- where clause exists operator
+-- show order details for customers in Germany
 
-
+SELECT
+*
+FROM Sales.Orders o
+WHERE EXISTS (
+	SELECT
+	*
+	FROM Sales.Customers c
+	WHERE Country = 'Germany'
+	AND o.customerID = c.CustomerID);
